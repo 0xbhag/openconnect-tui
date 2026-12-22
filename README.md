@@ -75,13 +75,14 @@ no-xmlpost,0,
 *   `↑ / ↓` (Arrow Keys): Navigate menus and lists
 *   `Tab`: Switch between application tabs
 *   `?`: Toggle the advanced key help overlay
-*   `Q`: Exit the application
+*   `q` or `Ctrl+C`: Exit the application
 
 ### Connection Tab
 *   `Enter`: Initiate or terminate the connection
 *   `A`: Save the current connection configuration to your profiles
 
 ### Profiles Tab
+*   `Enter`: Use the selected profile and return to the Connection tab
 *   `A`: Create a new profile
     *   `CTRL+A`: Use pre-made credentials  
 *   `E`: Edit the selected profile

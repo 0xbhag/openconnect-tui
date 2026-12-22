@@ -1044,7 +1044,7 @@ func (m *model) View() string {
 	var helpToggleCol []string
 	var permaHelpCol []string
 	spacer := "   "
-	keys := prepareHelpKeys(m.focus)
+	keys := m.prepareHelpKeys()
 	for i, key := range keys {
 		styledIcon := uiKeyStyle.Render(key.Icon)
 		styledDesc := uiDescStyle.Render(key.Desc)
@@ -1185,12 +1185,12 @@ type KeyHelp struct {
 	Desc string
 }
 
-func prepareHelpKeys(focus focusArea) []KeyHelp {
+func (m *model) prepareHelpKeys() []KeyHelp {
 	var keys []KeyHelp
 	keys = append(keys, KeyHelp{Icon: "Tab", Desc: "switch tabs"})
 	keys = append(keys, KeyHelp{Icon: "?", Desc: "toggle help"})
 	keys = append(keys, KeyHelp{Icon: "q", Desc: "quit"})
-	switch focus {
+	switch m.focus {
 	case focusConnect:
 		// keys = append(keys, KeyHelp{Icon: "↑/↓" , Desc: "navigate menu"})
 		keys = append(keys, KeyHelp{Icon: "A", Desc: "add current profile"})
@@ -1210,8 +1210,12 @@ func prepareHelpKeys(focus focusArea) []KeyHelp {
 		keys = append(keys, KeyHelp{Icon: "[CTRL]+A", Desc: "use saved credentials"})
 		keys = append(keys, KeyHelp{Icon: "Enter", Desc: "save profile(fill all fields)"})
 	case focusProfile:
-		keys = append(keys, KeyHelp{Icon: "↑/↓", Desc: "navigate fields"})
 		keys = append(keys, KeyHelp{Icon: "A", Desc: "add profile"})
+		if len(m.config.Profiles) == 0 {
+			break
+		}
+		keys = append(keys, KeyHelp{Icon: "↑/↓", Desc: "navigate profiles"})
+		keys = append(keys, KeyHelp{Icon: "Enter", Desc: "use selected profile"})
 		keys = append(keys, KeyHelp{Icon: "D", Desc: "delete profile"})
 		keys = append(keys, KeyHelp{Icon: "E", Desc: "edit profile"})
 	}
